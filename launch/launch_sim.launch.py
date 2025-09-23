@@ -24,12 +24,17 @@ def generate_launch_description():
                     get_package_share_directory(package_name),'launch','rsp.launch.py'
                 )]), launch_arguments={'use_sim_time': 'true'}.items()
     )
+    default_world = os.path.join(
+        get_package_share_directory(package_name),
+        'worlds',
+        'empty.sdf'
+        )
     
     world = LaunchConfiguration('world')
 
     world_arg = DeclareLaunchArgument(
         'world',
-        default_value="empty.sdf",
+        default_value=default_world,
         description='World to load'
         )
 
